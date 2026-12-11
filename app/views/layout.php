@@ -24,7 +24,7 @@ $noindex = $meta['noindex'] || config('env') !== 'production';
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="AE-DU">
 <meta name="geo.placename" content="Dubai">
-<meta name="theme-color" content="#15171a">
+<meta name="theme-color" content="#0b1a2c">
 <?php if ($v = config('analytics.gsc_verification')): ?><meta name="google-site-verification" content="<?= e($v) ?>"><?php endif ?>
 <?php if ($v = config('analytics.bing_verification')): ?><meta name="msvalidate.01" content="<?= e($v) ?>"><?php endif ?>
 

@@ -38,4 +38,5 @@ jobs:
           git commit -m "Import genuine company photographs as WebP"
           git push origin "$BR"
           gh api repos/${{ github.repository }}/pulls -f title="Import genuine company photographs" -f head="$BR" -f base="${{ github.ref_name }}" \
-            -f body="Automated import from app/content/image-manifest.json. Review each photo before merging: service images on ecopergola.ae have unverified origin, so replace any that are not the company's own work."
+            -f body="Automated import from app/content/image-manifest.json. Review each photo before merging: service images on ecopergola.ae have unverified origin, so replace any that are not the company's own work." \
+            || echo "::warning::Could not open the PR automatically (Settings → Actions → General → allow GitHub Actions to create pull requests). Open it here: ${{ github.server_url }}/${{ github.repository }}/pull/new/$BR"

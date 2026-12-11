@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public/assets/img/site"
-INK, SAND, BRONZE, PAPER = (21, 23, 26), (216, 199, 166), (168, 116, 63), (246, 243, 238)
+INK, SAND, BRONZE, PAPER = (11, 26, 44), (226, 201, 143), (201, 162, 74), (247, 248, 250)
 
 
 def mark(draw, x, y, s, color):
@@ -22,7 +22,7 @@ icon.save(OUT / "logo-mark.png", optimize=True)
 og = Image.new("RGB", (1200, 630), INK)
 d = ImageDraw.Draw(og)
 for y in range(0, 630, 28):
-    d.line([(0, y), (1200, y)], fill=(33, 36, 40), width=2)
+    d.line([(0, y), (1200, y)], fill=(19, 38, 61), width=2)
 mark(d, 96, 150, 120, BRONZE)
 font_path = ROOT / "scripts/assets/InstrumentSerif-Regular.ttf"
 try:
