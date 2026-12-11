@@ -68,6 +68,9 @@ final class Router
             case $path === '/sitemap.xml':
                 self::sitemapXml();
                 return;
+            case $path === '/llms.txt':
+                self::llmsTxt();
+                return;
             case $path === '/robots.txt':
                 self::robots();
                 return;
@@ -203,6 +206,44 @@ final class Router
         echo '</urlset>';
     }
 
+    /** llms.txt: a plain summary of the business and key pages for AI assistants (llmstxt.org). */
+    private static function llmsTxt(): void
+    {
+        header('Content-Type: text/plain; charset=UTF-8');
+        $s = site();
+        $a = $s['address'];
+        $o = "# {$s['brand']}\n\n> {$s['brand']} designs, fabricates and installs made-to-measure aluminium pergolas in Dubai and the UAE: "
+            . "bioclimatic louvered, motorised, fixed-roof, slatted and glass-roof pergolas for villas, terraces, restaurants and car parking. "
+            . "Fabricated in our own workshop in {$a['street']}, {$a['locality']}. {$s['parent_note']}\n\n"
+            . "- Phone / WhatsApp: {$s['phone']}\n- Email: {$s['email']}\n- Address: {$a['street']}, {$a['locality']}, UAE ({$a['po_box']})\n"
+            . "- Hours: {$s['hours_text']}\n- Areas served: " . implode(', ', $s['area_served']) . "\n- Free site visit and written quotation: " . url('/quote') . "\n\n";
+        $groups = [];
+        foreach (Content::services() as $svc) {
+            $groups[$svc['group']][] = "- [{$svc['name']}](" . url($svc['path']) . "): {$svc['description']}";
+        }
+        foreach ($groups as $g => $lines) {
+            $o .= '## ' . (Content::groups()[$g][0] ?? ucfirst((string) $g)) . "\n\n" . implode("\n", $lines) . "\n\n";
+        }
+        $locs = Content::locations();
+        if ($locs) {
+            $o .= "## Areas\n\n";
+            foreach ($locs as $l) {
+                $o .= "- [{$l['h1']}](" . url($l['path']) . ")\n";
+            }
+            $o .= "\n";
+        }
+        $posts = Content::posts(30);
+        if ($posts) {
+            $o .= "## Guides\n\n";
+            foreach ($posts as $p) {
+                $o .= "- [{$p['title']}](" . url('/knowledge-centre/' . $p['slug']) . ")\n";
+            }
+            $o .= "\n";
+        }
+        $o .= "## Optional\n\n- [Projects](" . url('/projects') . ")\n- [About](" . url('/about') . ")\n- [Contact](" . url('/contact') . ")\n- [Sitemap](" . url('/sitemap.xml') . ")\n";
+        echo $o;
+    }
+
     private static function robots(): void
     {
         header('Content-Type: text/plain; charset=UTF-8');
@@ -211,7 +252,15 @@ final class Router
             echo "User-agent: *\nDisallow: /\n";
             return;
         }
-        echo "User-agent: *\nDisallow: $admin/\nDisallow: /thank-you\nDisallow: /*?category=\n\nSitemap: " . url('/sitemap.xml') . "\n";
+        $rules = "Allow: /\nDisallow: $admin/\nDisallow: /thank-you\nDisallow: /*?category=\n";
+        $out = "User-agent: *\n$rules\n";
+        // Search and AI crawlers are welcome: ChatGPT search (OAI-SearchBot), OpenAI, Perplexity, Anthropic, Google AI, Bing, Apple, Common Crawl.
+        foreach (['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+                  'Google-Extended', 'Googlebot', 'Bingbot', 'Applebot', 'Applebot-Extended', 'CCBot', 'DuckAssistBot', 'meta-externalagent'] as $bot) {
+            $out .= "User-agent: $bot\n";
+        }
+        $out .= $rules . "\nSitemap: " . url('/sitemap.xml') . "\n";
+        echo $out;
     }
 
     private static function health(): void

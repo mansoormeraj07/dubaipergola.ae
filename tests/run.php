@@ -119,6 +119,12 @@ check(http("$base/locations/pergola-ajman")[0] === 404, 'draft location is not p
 check(!str_contains($xml, 'glass-rooms-dubai') && !str_contains($xml, 'pergola-ajman'), 'drafts are not in sitemap');
 [$c, , $robots] = http("$base/robots.txt");
 check($c === 200 && str_contains($robots, "Sitemap: $base/sitemap.xml") && str_contains($robots, 'Disallow: /admin/'), 'robots.txt is correct');
+check(str_contains($robots, 'User-agent: OAI-SearchBot') && str_contains($robots, 'User-agent: GPTBot') && str_contains($robots, 'User-agent: ClaudeBot') && str_contains($robots, 'User-agent: Google-Extended'), 'robots.txt welcomes AI crawlers');
+[$c, , $llms] = http("$base/llms.txt");
+check($c === 200 && str_starts_with($llms, '# Dubai Pergola') && str_contains($llms, "$base/quote") && str_contains($llms, '/aluminium-pergola-dubai'), 'llms.txt lists the business and key pages');
+$ink = (require "$root/app/config/public.php")['indexnow_key'];
+[$c, , $kt] = http("$base/$ink.txt");
+check($c === 200 && trim($kt) === $ink, 'IndexNow key file is served from public config');
 [$c, $h] = http("$base/");
 check(str_contains($h, 'Content-Security-Policy'), 'CSP header sent');
 check(str_contains($h, 'X-Content-Type-Options: nosniff'), 'nosniff header sent');
