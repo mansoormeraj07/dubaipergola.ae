@@ -11,6 +11,21 @@ $GLOBALS['config'] = array_replace_recursive(
     require APP_DIR . '/config/config.sample.php',
     is_file($configFile) ? require $configFile : []
 );
+// Public settings (app/config/public.php) fill any value config.php leaves empty.
+$fillEmpty = function (array $base, array $public) use (&$fillEmpty): array {
+    foreach ($public as $k => $v) {
+        if (is_array($v)) {
+            $base[$k] = $fillEmpty(is_array($base[$k] ?? null) ? $base[$k] : [], $v);
+        } elseif ($v !== '' && $v !== null && (($base[$k] ?? '') === '' || ($base[$k] ?? null) === null)) {
+            $base[$k] = $v;
+        }
+    }
+    return $base;
+};
+if (is_file(APP_DIR . '/config/public.php') && !getenv('DP_NO_PUBLIC_CONFIG')) {
+    $GLOBALS['config'] = $fillEmpty($GLOBALS['config'], require APP_DIR . '/config/public.php');
+}
+unset($fillEmpty);
 // Allow CI / local dev to override the base URL without a config file.
 if ($env = getenv('DP_BASE_URL')) {
     $GLOBALS['config']['base_url'] = rtrim($env, '/');

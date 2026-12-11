@@ -21,7 +21,8 @@ final class Security
         header('X-Frame-Options: SAMEORIGIN');
         header('Referrer-Policy: strict-origin-when-cross-origin');
         header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-        $ga = config('analytics.ga4_id') ? ' https://www.googletagmanager.com https://www.google-analytics.com' : '';
+        // GA4 loads from googletagmanager.com and sends hits to regional *.google-analytics.com endpoints.
+        $ga = config('analytics.ga4_id') ? ' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com' : '';
         $ts = config('turnstile.site_key') ? ' https://challenges.cloudflare.com' : '';
         header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; "
             . "script-src 'self' 'unsafe-inline'$ga$ts; connect-src 'self'$ga; frame-src 'self' https://www.google.com$ts; "
