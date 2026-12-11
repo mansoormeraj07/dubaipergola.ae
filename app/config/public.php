@@ -6,7 +6,7 @@
  */
 return [
     'analytics' => [
-        'ga4_id'            => '',
+        'ga4_id'            => 'G-9QFPTLJZ2W',
         'gsc_verification'  => '',
         'bing_verification' => '2725906AF4D955A384011A9A158DD5C8',
     ],
