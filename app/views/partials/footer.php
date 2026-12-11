@@ -57,4 +57,7 @@
       <li><a href="/sitemap">Sitemap</a></li>
     </ul>
   </div>
+  <div class="wrap footer-credit">
+    <p>Developed by <a href="https://heptix.ae/" rel="noopener" target="_blank">Heptix Technologies</a> · <a href="tel:+971589021050">058 902 1050</a></p>
+  </div>
 </footer>
