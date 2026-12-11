@@ -1,0 +1,82 @@
+name: Deploy to cPanel
+
+# Deploys the default branch to the cPanel account after tests pass.
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   cPanel FTP account (FTPS)
+# Optional:
+#   FTP_PORT (default 21), SITE_URL (e.g. https://dubaipergola.ae), INDEXNOW_KEY
+# Repository variable DEPLOY_ENABLED must be "true" so nothing deploys before hosting is ready.
+
+# Deploys whichever branch is the repository's default branch (main once it exists).
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.DEPLOY_ENABLED == 'true'
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SITE_URL: ${{ secrets.SITE_URL }}
+      INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload web root (public/ → public_html/)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT || 21 }}
+          protocol: ftps
+          local-dir: ./public/
+          server-dir: public_html/
+          state-name: .ftp-deploy-public.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            assets/img/uploads/**
+
+      - name: Prepare application bundle
+        run: |
+          mkdir -p bundle
+          cp -r app/. bundle/
+          cp -r scripts bundle/scripts
+          rm -f bundle/config/config.php
+          rm -rf bundle/storage
+
+      - name: Upload application (outside web root → dubaipergola_app/)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT || 21 }}
+          protocol: ftps
+          local-dir: ./bundle/
+          server-dir: dubaipergola_app/
+          state-name: .ftp-deploy-app.json
+          exclude: |
+            config/config.php
+            storage/**
+
+      - name: Health check
+        if: env.SITE_URL != ''
+        run: |
+          sleep 5
+          curl -fsS "$SITE_URL/health" | tee /dev/stderr | grep -q '"status":"ok"'
+
+      - name: Notify search engines (IndexNow)
+        if: env.SITE_URL != '' && env.INDEXNOW_KEY != ''
+        run: php scripts/indexnow.php "$SITE_URL" "$INDEXNOW_KEY"

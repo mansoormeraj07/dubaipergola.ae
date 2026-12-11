@@ -1,0 +1,49 @@
+name: Uptime & SEO monitor
+
+# Hourly health check and weekly live SEO audit. Opens (or updates) an issue when something fails.
+# Needs repository variable SITE_URL (e.g. https://dubaipergola.ae); does nothing until it is set.
+on:
+  schedule:
+    - cron: '17 * * * *'     # hourly health check
+    - cron: '30 3 * * 1'     # Monday 07:30 Dubai time: full audit
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  health:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check /health
+        id: health
+        run: |
+          code=$(curl -s -o body.json -w '%{http_code}' --max-time 20 "${{ vars.SITE_URL }}/health" || echo 000)
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat body.json || true
+          [ "$code" = "200" ]
+      - name: Open issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api repos/${{ github.repository }}/issues -f title="Website health check failed ($(date -u +%F' '%H:%M) UTC)" \
+            -f body="${{ vars.SITE_URL }}/health returned HTTP ${{ steps.health.outputs.code }}. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" -f "labels[]=monitoring"
+
+  audit:
+    if: vars.SITE_URL != '' && (github.event.schedule == '30 3 * * 1' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: php scripts/live-check.php "${{ vars.SITE_URL }}"
+      - name: Open issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api repos/${{ github.repository }}/issues -f title="Weekly SEO audit found issues ($(date -u +%F))" \
+            -f body="See the run summary: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" -f "labels[]=seo"
