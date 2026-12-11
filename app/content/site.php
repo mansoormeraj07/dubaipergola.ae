@@ -9,8 +9,8 @@ return [
     'tagline'      => 'Aluminium pergolas and outdoor living, engineered in Dubai',
     'legal_name'   => 'Eco Pergola Technical Services LLC',
     'parent_note'  => 'Dubai Pergola is a brand of Eco Pergola Technical Services LLC.',
-    'phone'        => '+971 4 254 3457',
-    'phone_href'   => '+97142543457',
+    'phone'        => '+971 55 339 9107', // owner: use the WhatsApp number for calls too
+    'phone_href'   => '+971553399107',
     'whatsapp'     => '+971 55 339 9107',
     'whatsapp_num' => '971553399107',
     'email'        => 'info@ecopergola.ae',

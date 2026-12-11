@@ -5,7 +5,7 @@ Every factual claim on the site comes from the company's own published websites 
 | Claim on the site | Source |
 |---|---|
 | Legal name, Al Quoz Industrial Area 3 address, P.O. Box 390774, hours | ecopergola.ae footer and contact |
-| Phone +971 4 254 3457, WhatsApp +971 55 339 9107 | ecopergola.ae, ecosmartline.com |
+| Phone and WhatsApp +971 55 339 9107 (owner asked for this one number for calls too; the office landline +971 4 254 3457 is not shown) | ecopergola.ae, ecosmartline.com, owner |
 | Email info@ecopergola.ae | Owner (brief) |
 | 10+ years in UAE construction, 100+ clients | ecopergola.ae/about |
 | ISO 9001:2015, 14001:2015, 45001:2018 by QAI Certification Services LLC; scope; May 2023 – June 2027 | ecopergola.ae/about |
