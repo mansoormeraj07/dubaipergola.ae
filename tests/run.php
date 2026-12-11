@@ -125,6 +125,15 @@ check($c === 200 && str_starts_with($llms, '# Dubai Pergola') && str_contains($l
 $ink = (require "$root/app/config/public.php")['indexnow_key'];
 [$c, , $kt] = http("$base/$ink.txt");
 check($c === 200 && trim($kt) === $ink, 'IndexNow key file is served from public config');
+$pub = require "$root/app/config/public.php";
+[$c, $hh, $home] = http("$base/");
+if ($pub['analytics']['ga4_id'] !== '') {
+    check(str_contains($home, 'gtag/js?id=' . $pub['analytics']['ga4_id']), 'GA4 tag is on the page');
+    check(str_contains($hh, '*.google-analytics.com'), 'CSP allows GA4 regional collection endpoints');
+}
+if ($pub['analytics']['bing_verification'] !== '') {
+    check(str_contains($home, 'name="msvalidate.01" content="' . $pub['analytics']['bing_verification'] . '"'), 'Bing verification meta tag is on the page');
+}
 [$c, $h] = http("$base/");
 check(str_contains($h, 'Content-Security-Policy'), 'CSP header sent');
 check(str_contains($h, 'X-Content-Type-Options: nosniff'), 'nosniff header sent');
