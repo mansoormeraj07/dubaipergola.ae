@@ -1,0 +1,15 @@
+app/config/config.php
+app/storage/*
+!app/storage/logs/
+!app/storage/cache/
+!app/storage/backups/
+app/storage/logs/*
+app/storage/cache/*
+app/storage/backups/*
+!app/storage/**/.gitkeep
+public/assets/img/uploads/*
+!public/assets/img/uploads/.gitkeep
+bundle/
+.DS_Store
+*.log
+node_modules/

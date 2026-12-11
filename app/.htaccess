@@ -1,0 +1,2 @@
+# The application directory must never be web-accessible.
+Require all denied

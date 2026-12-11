@@ -1,0 +1,41 @@
+name: Import genuine images
+
+# Downloads the company's own photographs listed in app/content/image-manifest.json
+# from ecopergola.ae / ecosmartline.com, converts them to WebP and opens a pull request.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Re-download images that already exist'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - name: Import
+        run: python3 scripts/import_assets.py ${{ inputs.force && '--force' || '' }} || echo "Some images failed; see log"
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain public/assets/img)" ]; then echo "No new images"; exit 0; fi
+          BR="images/import-$(date +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add public/assets/img
+          git commit -m "Import genuine company photographs as WebP"
+          git push origin "$BR"
+          gh api repos/${{ github.repository }}/pulls -f title="Import genuine company photographs" -f head="$BR" -f base="${{ github.ref_name }}" \
+            -f body="Automated import from app/content/image-manifest.json. Review each photo before merging: service images on ecopergola.ae have unverified origin, so replace any that are not the company's own work."

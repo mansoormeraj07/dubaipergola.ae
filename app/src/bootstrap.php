@@ -1,0 +1,48 @@
+<?php
+declare(strict_types=1);
+
+define('APP_DIR', dirname(__DIR__));
+if (!defined('PUBLIC_DIR')) {
+    define('PUBLIC_DIR', dirname(APP_DIR) . '/public');
+}
+
+$configFile = getenv('DP_TEST_CONFIG') ?: APP_DIR . '/config/config.php';
+$GLOBALS['config'] = array_replace_recursive(
+    require APP_DIR . '/config/config.sample.php',
+    is_file($configFile) ? require $configFile : []
+);
+// Allow CI / local dev to override the base URL without a config file.
+if ($env = getenv('DP_BASE_URL')) {
+    $GLOBALS['config']['base_url'] = rtrim($env, '/');
+}
+if (getenv('DP_ENV') === 'development') {
+    $GLOBALS['config']['env'] = 'development';
+    $GLOBALS['config']['debug'] = true;
+}
+
+ini_set('display_errors', config('debug') ? '1' : '0');
+error_reporting(E_ALL);
+ini_set('log_errors', '1');
+ini_set('error_log', APP_DIR . '/storage/logs/php-error.log');
+date_default_timezone_set('Asia/Dubai');
+
+require __DIR__ . '/helpers.php';
+require __DIR__ . '/Database.php';
+require __DIR__ . '/Seo.php';
+require __DIR__ . '/Security.php';
+require __DIR__ . '/Mailer.php';
+require __DIR__ . '/Markdown.php';
+require __DIR__ . '/Content.php';
+require __DIR__ . '/Router.php';
+
+function config(string $key, $default = null)
+{
+    $value = $GLOBALS['config'];
+    foreach (explode('.', $key) as $part) {
+        if (!is_array($value) || !array_key_exists($part, $value)) {
+            return $default;
+        }
+        $value = $value[$part];
+    }
+    return $value;
+}
