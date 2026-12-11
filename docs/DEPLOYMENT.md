@@ -20,7 +20,7 @@
 4. **GitHub secrets** (repo → Settings → Secrets and variables → Actions):
    - Secrets: `FTP_SERVER` (e.g. `ftp.dubaipergola.ae`), `FTP_USERNAME`, `FTP_PASSWORD`, optional `FTP_PORT`, `SITE_URL` (`https://dubaipergola.ae`), `INDEXNOW_KEY` (any 32-character hex string).
    - Variables: `DEPLOY_ENABLED` = `true`, `SITE_URL` = `https://dubaipergola.ae` (used by monitoring).
-5. **First deploy:** Actions → *Deploy to cPanel* → *Run workflow* (or merge to `main`).
+5. **First deploy:** Actions → *Deploy to cPanel* → *Run workflow* on the default branch (or merge a PR into it).
 6. **Create the config:** cPanel → *File Manager* → `dubaipergola_app/config/` → copy `config.sample.php` to `config.php` and set:
    - `base_url` — the live domain (`https://dubaipergola.ae` or `.com`).
    - `admin.password_hash` — generate locally with `php scripts/make-password.php 'a-long-password'`.
@@ -40,7 +40,7 @@
 | Workflow | When | What |
 |---|---|---|
 | `ci.yml` | every PR and push to main | PHP lint on 8.1 and 8.3, 422 end-to-end checks |
-| `deploy.yml` | push to main (if `DEPLOY_ENABLED`) | tests → FTPS upload of `public/` and the app bundle → `/health` check → IndexNow ping |
+| `deploy.yml` | push to the default branch (if `DEPLOY_ENABLED`) | tests → FTPS upload of `public/` and the app bundle → `/health` check → IndexNow ping |
 | `import-images.yml` | manual | downloads the genuine photos in the image manifest, converts to WebP, opens a PR |
 | `monitor.yml` | hourly + Mondays | `/health` check, weekly live SEO audit; opens an issue on failure |
 
