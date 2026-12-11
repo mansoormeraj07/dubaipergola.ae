@@ -227,7 +227,8 @@ final class Router
             $ok = false;
             $checks['db'] = 'fail';
         }
-        $checks['storage_writable'] = is_writable(APP_DIR . '/storage') ? 'ok' : 'fail';
+        $checks['storage_writable'] = is_writable(APP_DIR . '/storage/cache') && is_writable(APP_DIR . '/storage/logs') ? 'ok' : 'fail';
+        $checks['config'] = is_file(APP_DIR . '/config/config.php') ? 'ok' : 'missing';
         $ok = $ok && $checks['storage_writable'] === 'ok';
         $token = (string) config('health_token');
         if ($token !== '' && hash_equals($token, (string) ($_GET['token'] ?? ''))) {
