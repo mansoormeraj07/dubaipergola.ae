@@ -11,10 +11,15 @@ Inputs for the website build. Research only; no pages are built here.
 | [../../seo/cross-domain-strategy.md](../../seo/cross-domain-strategy.md) | Roles for the 3 domains, phased plan, linking, local SEO, monitoring |
 | [../../seo/asset-image-inventory.csv](../../seo/asset-image-inventory.csv) | 78 project photo URLs + 10 service images to verify |
 
-## Open questions for the owner
-1. Which emirates do you install in (Abu Dhabi, Sharjah, Ajman, RAK, Fujairah)?
-2. Do you build timber/wooden pergolas, retractable fabric pergolas, gazebos, awnings or shade sails?
-3. Warranty terms, motor brands and any price ranges you are happy to publish?
-4. Photos and basic facts for every pergola you have installed (community, type, size, year).
-5. Are the service/hero images on ecopergola.ae real project photos or stock/renders?
-6. Live domain: dubaipergola.ae or dubaipergola.com?
+## Working assumptions (owner asked us to decide; revisit if any is wrong)
+1. **Domain:** dubaipergola.ae.
+2. **Cross-domain:** phased handover (owner decision, 11 Dec 2026). See `seo/cross-domain-strategy.md`.
+3. **Service area:** Dubai first. The brief names Abu Dhabi, Sharjah, Ajman, RAK and Fujairah as served, so build location pages for **Abu Dhabi and Sharjah** at launch (they have the demand: 361 and 173 impressions) and a single "Across the UAE" section for the rest. Don't claim projects in an emirate unless one exists (only Sharjah National Park does).
+4. **Pergola types:** the brief's service list is treated as what the business offers. Publish aluminium, bioclimatic/louvered, motorized, retractable, fixed, glass, villa/garden, terrace/rooftop, commercial and car parking. **Wooden:** publish as "wood-look aluminium pergolas" (wood-effect finish), because neither existing site shows timber pergolas. No gazebo, awning or shade-sail product pages (not in the brief).
+5. **Doors, windows, sliding glass, glass enclosures:** cover as *pergola enclosures and add-ons* on dubaipergola.ae, with links to ecosmartline.com / ecopergola.ae for full systems.
+6. **Warranty, motor brands, prices:** not published anywhere, so leave them out. The price page explains price drivers and invites a quote, with no AED figures.
+7. **Photos:** project gallery photos from ecopergola.ae are treated as genuine. Service/hero images are used only as generic product imagery, never captioned as a named project.
+8. **Testimonials, reviews, project counts:** none beyond the published "10+ years", "100+ clients" and 3 ISO certificates.
+
+## Still useful from the owner (not blocking)
+Pergola project photos with community, type and year; permission to allow ecopergola.ae in the cloud environment so images can be downloaded.
