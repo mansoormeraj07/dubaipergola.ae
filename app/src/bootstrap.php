@@ -20,6 +20,16 @@ if (getenv('DP_ENV') === 'development') {
     $GLOBALS['config']['debug'] = true;
 }
 
+// Deploys never upload storage/, so create its folders on first request.
+foreach (['', '/logs', '/cache', '/backups'] as $sub) {
+    if (!is_dir(APP_DIR . '/storage' . $sub)) {
+        @mkdir(APP_DIR . '/storage' . $sub, 0750, true);
+    }
+}
+if (!is_file(APP_DIR . '/storage/.htaccess')) {
+    @file_put_contents(APP_DIR . '/storage/.htaccess', "Require all denied\n");
+}
+
 ini_set('display_errors', config('debug') ? '1' : '0');
 error_reporting(E_ALL);
 ini_set('log_errors', '1');

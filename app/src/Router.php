@@ -9,7 +9,7 @@ final class Router
         '/services' => ['services', 'Pergola & Outdoor Living Services in Dubai | Dubai Pergola', 'Every pergola and outdoor-living service we offer in Dubai and the UAE: louvered, motorised, fixed and glass pergolas, glass rooms, shading and aluminium structures.', 'Services'],
         '/products' => ['products', 'Pergola Systems Compared | Dubai Pergola', 'Compare our aluminium pergola systems and options: louvered, motorised, fixed, slatted and glass roofs, plus LED lighting, side screens, sensors and finishes.', 'Products'],
         '/gallery' => ['gallery', 'Pergola Gallery Dubai | Project Photos | Dubai Pergola', 'Photographs of pergolas, aluminium and glass work by our team in Dubai and the UAE.', 'Gallery'],
-        '/contact' => ['contact', 'Contact Us | WhatsApp & Phone | Dubai Pergola', 'Contact Dubai Pergola on WhatsApp +971 55 339 9107 or call +971 4 254 3457. Workshop in Al Quoz Industrial Area 3, Dubai. Monday to Saturday, 8 AM to 6 PM.', 'Contact'],
+        '/contact' => ['contact', 'Contact Us | WhatsApp & Phone | Dubai Pergola', 'Call or WhatsApp Dubai Pergola on +971 55 339 9107. Workshop in Al Quoz Industrial Area 3, Dubai. Monday to Saturday, 8 AM to 6 PM.', 'Contact'],
         '/quote' => ['quote', 'Request a Free Pergola Quote in Dubai | Dubai Pergola', 'Request a free site visit and written quotation for an aluminium pergola, glass room or shade structure anywhere in Dubai and the UAE.', 'Free quote'],
         '/knowledge-centre/pergola-price-dubai' => ['price', 'Pergola Price Dubai | Cost Guide | Dubai Pergola', 'How pergola prices are worked out in Dubai: size, roof type, motorisation, structure and extras. Get an itemised quotation after a free site visit.', 'Pergola price guide'],
         '/privacy-policy' => ['privacy', 'Privacy Policy | Dubai Pergola', 'How Dubai Pergola collects, uses and protects the information you share through this website.', 'Privacy policy'],
@@ -227,7 +227,8 @@ final class Router
             $ok = false;
             $checks['db'] = 'fail';
         }
-        $checks['storage_writable'] = is_writable(APP_DIR . '/storage') ? 'ok' : 'fail';
+        $checks['storage_writable'] = is_writable(APP_DIR . '/storage/cache') && is_writable(APP_DIR . '/storage/logs') ? 'ok' : 'fail';
+        $checks['config'] = is_file(APP_DIR . '/config/config.php') ? 'ok' : 'missing';
         $ok = $ok && $checks['storage_writable'] === 'ok';
         $token = (string) config('health_token');
         if ($token !== '' && hash_equals($token, (string) ($_GET['token'] ?? ''))) {
