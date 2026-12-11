@@ -10,7 +10,9 @@ All three domains already target the same pergola keywords:
 
 If all three chase "pergola dubai", they split links and relevance, and Google tends to show only one or two results per business. Google's spam policies also warn against multiple sites built to capture the same searches (doorway pages), so each site needs a distinct job and distinct content.
 
-## Recommended roles (Option A, phased)
+## Decided roles (Option A, phased handover)
+
+**Decision:** Mansoor chose the phased handover on 11 Dec 2026. dubaipergola.ae owns all pergola keywords; ecopergola.ae moves to aluminium & glass once dubaipergola.ae ranks.
 
 | Domain | Role | Owns |
 |---|---|---|
@@ -27,7 +29,7 @@ If all three chase "pergola dubai", they split links and relevance, and Google t
    - For each pergola sub-page and pergola guide, choose per URL: 301 to the matching dubaipergola.ae page (best when the content moves) or keep and link. Use the CSV's `ecopergola_ranking_url` column to see what each URL currently earns.
 3. **ecosmartline.com:** its pergola pages rank ~55+, so there is little to lose. 301 `/pergola-dubai` and `/louvered-pergola-dubai` to dubaipergola.ae once live.
 
-### Alternative (Option B, lower risk, lower ceiling)
+### Alternative considered and not chosen (Option B)
 Keep ecopergola.ae on the head pergola terms, and point dubaipergola.ae at what ecopergola.ae doesn't win: design/inspiration, community and location pages, price and approval guides, case studies. Both sites keep some overlap on product types. This avoids touching the main site but caps dubaipergola.ae's potential on "pergola dubai".
 
 ## Linking rules
