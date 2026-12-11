@@ -10,6 +10,6 @@ return [
         'gsc_verification'  => '',
         'bing_verification' => '2725906AF4D955A384011A9A158DD5C8',
     ],
-    // Served at /a077fe73754d3dd1e7f514c13e3dbfab.txt for IndexNow (Bing, Yandex, Seznam, Naver).
+    // Also committed as public/a077fe73754d3dd1e7f514c13e3dbfab.txt (static) for IndexNow (Bing, Yandex, Seznam, Naver).
     'indexnow_key' => 'a077fe73754d3dd1e7f514c13e3dbfab',
 ];
