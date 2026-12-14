@@ -178,6 +178,18 @@ preg_match('/name="_csrf" value="([^"]+)"/', $html, $tok);
 check($c === 302, 'project created in admin');
 check(http("$base/projects/test-pergola-project")[0] === 200, 'new project page is live');
 
+// ---- Article seeding: posts added to content/posts.php after launch reach the database; admin deletions stick ----
+echo "Article seeding\n";
+foreach (require "$root/app/content/posts.php" as $p) {
+    check(http("$base/knowledge-centre/{$p['slug']}")[0] === 200, "seeded article live: {$p['slug']}");
+}
+$db = new PDO("sqlite:$tmp/test.sqlite");
+$db->exec("DELETE FROM posts WHERE slug = 'pergola-vs-gazebo'");
+check(http("$base/knowledge-centre/pergola-vs-gazebo")[0] === 404, 'article deleted in admin is not re-seeded');
+$db->exec("DELETE FROM seeded_posts WHERE slug = 'pergola-vs-gazebo'");
+check(http("$base/knowledge-centre/pergola-vs-gazebo")[0] === 200, 'article new to the database is seeded on next request');
+$db = null;
+
 $log = (string) @file_get_contents("$tmp/server.log");
 check(!preg_match('/PHP (Warning|Fatal|Deprecated|Notice)/', $log), 'server log has no PHP warnings');
 

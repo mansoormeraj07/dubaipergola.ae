@@ -95,10 +95,19 @@ final class DB
                 self::insert('projects', $p + ['sort' => $i, 'created_at' => $now, 'updated_at' => $now]);
             }
         }
-        if ((int) $pdo->query('SELECT COUNT(*) FROM posts')->fetchColumn() === 0) {
-            foreach (require APP_DIR . '/content/posts.php' as $p) {
+        // Articles: every slug in content/posts.php is seeded once, so articles added to the
+        // file after launch reach the live database. A seeded slug is never re-added, so an
+        // article deleted in admin stays deleted.
+        $pdo->exec("CREATE TABLE IF NOT EXISTS seeded_posts (slug $str PRIMARY KEY, seeded_at $str)");
+        $seeded = array_flip(array_column(self::all('SELECT slug FROM seeded_posts'), 'slug'));
+        foreach (require APP_DIR . '/content/posts.php' as $p) {
+            if (isset($seeded[$p['slug']])) {
+                continue;
+            }
+            if (!self::one('SELECT id FROM posts WHERE slug = ?', [$p['slug']])) {
                 self::insert('posts', $p + ['updated_at' => $p['published_at']]);
             }
+            self::insert('seeded_posts', ['slug' => $p['slug'], 'seeded_at' => date('c')]);
         }
     }
 }
