@@ -104,4 +104,67 @@ On louvered and motorised pergolas, operate the blades regularly so they do not 
 We repair motors, seals, gutters and lighting, and can recoat or replace parts, including on pergolas installed by others. [Contact us](/contact) to book an inspection.
 MD
 ],
+[
+ 'slug' => 'pergola-vs-gazebo',
+ 'title' => 'Pergola or gazebo: which outdoor structure suits Dubai?',
+ 'excerpt' => 'How pergolas and gazebos differ in roof, shape, shade and rain cover, and which one works better for villas, rooftops and terraces in the UAE.',
+ 'category' => 'Buying guides',
+ 'image' => 'pergola-motorized-villa',
+ 'meta_title' => 'Pergola vs Gazebo in Dubai: Key Differences | Dubai Pergola',
+ 'meta_description' => 'Pergola or gazebo? Compare roof, shape, shade, rain cover and placement for Dubai villas, rooftops and terraces, and see when each one makes sense.',
+ 'published_at' => '2026-12-14',
+ 'body' => <<<MD
+"Pergola" and "gazebo" are often used as if they mean the same thing, and many searches in Dubai mix the two. They are different structures, built for different jobs. Knowing the difference helps you ask for the right thing and compare quotations fairly.
+
+## The short answer
+
+A **gazebo** is a freestanding garden pavilion with a full, usually pitched or domed roof. It is often hexagonal, octagonal or round, and sits on its own in the garden as a destination.
+
+A **pergola** is a frame of posts and beams with a flat or gently sloped roof that can be open, slatted, solid, glazed or fitted with adjustable louvres. It is usually square or rectangular and is often attached to the house, extending a living room, majlis or kitchen outdoors.
+
+## Side by side
+
+- **Roof:** a gazebo has a fixed, closed roof. A pergola roof ranges from open slats to a fully closed louvered or glass roof, so you choose how much sun and rain it lets through.
+- **Shape:** gazebos are typically polygonal or round. Pergolas are rectangular, which makes them easy to fit against a wall, over a terrace or across a car space.
+- **Position:** a gazebo stands alone. A pergola can stand alone or attach to a building, roof slab or boundary wall.
+- **Sides:** a gazebo is open on all sides, sometimes with a railing. A pergola can stay open or take side screens or sliding glass walls to become a semi-enclosed room.
+- **Look:** gazebos read as traditional garden features. Aluminium pergolas suit the clean, modern lines of most Dubai villas and towers.
+
+## What matters in the UAE climate
+
+Shade, heat and the occasional heavy shower drive most decisions here.
+
+**Heat.** A solid gazebo roof traps warm air under its peak unless it is ventilated. A [bioclimatic louvered pergola](/pergolas/bioclimatic-pergola-dubai) lets you tilt the blades so hot air escapes while the sun is still blocked.
+
+**Rain.** Both can keep rain off. A closed louvered or [fixed-roof pergola](/pergolas/fixed-roof-pergola-dubai) drains through gutters in the frame and down the posts, which keeps water away from seating.
+
+**Dust and maintenance.** Powder-coated aluminium needs a rinse rather than sanding, oiling or repainting. See our guide to [caring for an aluminium pergola](/knowledge-centre/aluminium-pergola-care-dust-humidity).
+
+**Wind on rooftops.** Rooftop structures must be anchored properly into the slab. A motorised louvered roof can be fitted with a wind sensor that opens the blades automatically.
+
+## When a gazebo makes sense
+
+Choose a gazebo if you want a standalone feature at the far end of a large garden, with a traditional look, and you do not need it to connect to the house.
+
+## When a pergola makes sense
+
+Choose a pergola if you want to:
+
+- extend an indoor room onto a terrace or garden,
+- shade a pool deck, barbecue area or outdoor majlis,
+- cover a rooftop or balcony in an apartment or penthouse,
+- shade cars with a [car parking pergola](/pergolas/car-parking-pergola-dubai),
+- control sun and rain through the year with adjustable louvres or a [motorised roof](/pergolas/motorized-pergola-dubai).
+
+For most Dubai villas and townhouses, the space people want to use is right outside the door, which is why a pergola is usually the better fit.
+
+## Approvals
+
+Communities and buildings often ask for drawings before any outdoor structure goes up, whatever you call it. Read [pergola approval in Dubai communities](/knowledge-centre/pergola-approval-dubai) for what to prepare.
+
+## Next step
+
+We design, fabricate and install aluminium pergolas from our own workshop in Al Quoz. [Book a free site visit](/quote) and we will measure the space and suggest the roof type that suits how you will use it. You can also compare [louvered and fixed pergolas](/knowledge-centre/louvered-vs-fixed-pergola-dubai) or see our [villa and garden pergolas](/pergolas/villa-garden-pergola-dubai).
+MD
+],
 ];
