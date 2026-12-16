@@ -12,6 +12,21 @@
       <p>The covered area matters, but so does the distance between posts. Wider spans need deeper beams and sometimes larger posts, which adds aluminium and fabrication time.</p>
       <h2>2. Roof type</h2>
       <p>From simplest to most involved: <a href="/pergolas/fixed-roof-pergola-dubai">slatted</a>, <a href="/pergolas/fixed-roof-pergola-dubai">fixed solid or polycarbonate</a>, <a href="/pergolas/glass-pergola-dubai">laminated glass</a>, then <a href="/pergolas/bioclimatic-pergola-dubai">louvered</a>. Louvered roofs have the most components and the most precise fabrication.</p>
+      <h3>Relative cost by roof type</h3>
+      <div class="table-scroll">
+        <table class="compare">
+          <caption class="sr-only">Relative cost of pergola roof types on the same size frame</caption>
+          <thead><tr><th scope="col">Roof type</th><th scope="col">Relative cost</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/pergolas/fixed-roof-pergola-dubai">Slatted</a></th><td>Lowest</td><td>Fixed slats, no moving parts, no waterproofing</td></tr>
+            <tr><th scope="row"><a href="/pergolas/fixed-roof-pergola-dubai">Fixed solid / polycarbonate</a></th><td>Low to medium</td><td>Full roof panels and gutters, no moving parts</td></tr>
+            <tr><th scope="row"><a href="/pergolas/glass-pergola-dubai">Laminated glass</a></th><td>Medium to high</td><td>Safety glass, heavier frame, precise glazing</td></tr>
+            <tr><th scope="row"><a href="/pergolas/bioclimatic-pergola-dubai">Louvered, manual</a></th><td>High</td><td>Many precision parts, pivots, seals and gutters</td></tr>
+            <tr><th scope="row"><a href="/pergolas/motorized-pergola-dubai">Louvered, motorised</a></th><td>Highest</td><td>Adds motor, remote, sensors and electrical work</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">For the same size and finish. Size, span, fixing method and extras can move a project up or down this list.</p>
       <h2>3. Motorisation and sensors</h2>
       <p>A <a href="/pergolas/motorized-pergola-dubai">motorised roof</a> adds the motor, remote and optional rain and wind sensors, plus the electrical connection on site.</p>
       <h2>4. Structure and fixing</h2>

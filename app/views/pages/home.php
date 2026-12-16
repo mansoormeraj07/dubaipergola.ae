@@ -111,6 +111,13 @@ $posts = Content::posts(3);
       </a>
       <?php endforeach ?>
     </div>
+    <?php if ($comms = Content::locations('community')): ?>
+    <p class="area-sub">Pergolas across Dubai communities</p>
+    <ul class="area-list">
+      <?php foreach ($comms as $l): ?><li><a href="<?= e($l['path']) ?>"><?= e($l['city']) ?></a></li><?php endforeach ?>
+      <?php foreach (Content::locations('emirate') as $l): ?><li><a href="<?= e($l['path']) ?>"><?= e($l['city']) ?></a></li><?php endforeach ?>
+    </ul>
+    <?php endif ?>
   </div>
 </section>
 
