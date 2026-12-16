@@ -19,8 +19,14 @@
     <div class="section-head"><div><p class="eyebrow">Beyond Dubai</p><h2 class="display-lg">Areas we serve</h2></div></div>
     <ul class="area-list">
       <li><a href="/">Dubai</a></li>
-      <?php foreach ($locs as $l): ?><li><a href="<?= e($l['path']) ?>"><?= e($l['city']) ?></a></li><?php endforeach ?>
+      <?php foreach (Content::locations('emirate') as $l): ?><li><a href="<?= e($l['path']) ?>"><?= e($l['city']) ?></a></li><?php endforeach ?>
     </ul>
+    <?php if ($comms = Content::locations('community')): ?>
+    <h3 class="area-sub">Dubai communities</h3>
+    <ul class="area-list">
+      <?php foreach ($comms as $l): ?><li><a href="<?= e($l['path']) ?>"><?= e($l['city']) ?></a></li><?php endforeach ?>
+    </ul>
+    <?php endif ?>
   </div>
 </section>
 <?php endif ?>

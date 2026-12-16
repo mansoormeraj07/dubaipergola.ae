@@ -35,7 +35,7 @@
       <p class="footer-title">Spaces &amp; areas</p>
       <ul>
         <?php foreach (array_merge(Content::services('applications'), Content::services('services')) as $sv): ?><li><a href="<?= e($sv['path']) ?>"><?= e($sv['name']) ?></a></li><?php endforeach ?>
-        <?php foreach (Content::locations() as $l): ?><li><a href="<?= e($l['path']) ?>">Pergolas in <?= e($l['city']) ?></a></li><?php endforeach ?>
+        <?php foreach (Content::locations('emirate') as $l): ?><li><a href="<?= e($l['path']) ?>">Pergolas in <?= e($l['city']) ?></a></li><?php endforeach ?>
       </ul>
     </div>
     <div>

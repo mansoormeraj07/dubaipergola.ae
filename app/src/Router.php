@@ -139,13 +139,17 @@ final class Router
                 return;
             case (bool) ($loc = Content::locationByPath($path)):
                 $crumbs = [['Home', '/'], ['Services', '/services'], ['Pergolas in ' . $loc['city'], $loc['path']]];
+                $area = $loc['kind'] === 'community'
+                    ? ['@type' => 'Place', 'name' => $loc['city'] . ', Dubai', 'containedInPlace' => ['@type' => 'City', 'name' => 'Dubai']]
+                    : ['@type' => 'City', 'name' => $loc['city']];
                 render('location', ['loc' => $loc, 'crumbs' => $crumbs,
                     'meta' => ['title' => $loc['title'], 'description' => $loc['description'], 'image' => $loc['image'], 'noindex' => $loc['draft']],
                     'schema' => [Seo::breadcrumbs($crumbs), [
                         '@type' => 'Service', 'name' => 'Pergola design and installation in ' . $loc['city'],
-                        'provider' => ['@id' => url('/#business')], 'areaServed' => ['@type' => 'City', 'name' => $loc['city']],
+                        'serviceType' => 'Pergola design and installation',
+                        'provider' => ['@id' => url('/#business')], 'areaServed' => $area,
                         'url' => url($loc['path']),
-                    ]]]);
+                    ], $loc['faqs'] ? Seo::faq($loc['faqs']) : null]]);
                 return;
             default:
                 self::notFound();

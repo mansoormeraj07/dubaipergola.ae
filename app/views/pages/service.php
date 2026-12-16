@@ -27,6 +27,18 @@ $projects = Content::projectsBySlugs($svc['projects'] ?? []);
       <?php endforeach ?>
     </article>
     <aside class="side">
+      <?php if ($svc['best_for']): ?>
+      <div class="side-card">
+        <p class="side-title">Is it right for you?</p>
+        <p class="side-sub">A good fit for</p>
+        <ul class="ticks ticks-sm"><?php foreach ($svc['best_for'] as $f): ?><li><?= e($f) ?></li><?php endforeach ?></ul>
+        <?php if ($svc['not_for']): ?>
+        <p class="side-sub">Consider another option for</p>
+        <ul class="crosses ticks-sm"><?php foreach ($svc['not_for'] as $f): ?><li><?= e($f) ?></li><?php endforeach ?></ul>
+        <?php endif ?>
+        <a class="link-arrow" href="/products">Compare all pergola systems</a>
+      </div>
+      <?php endif ?>
       <?php if ($svc['features']): ?>
       <div class="side-card">
         <p class="side-title">What’s included</p>
@@ -46,6 +58,23 @@ $projects = Content::projectsBySlugs($svc['projects'] ?? []);
         <a class="side-phone" href="tel:<?= e(site('phone_href')) ?>"><?= e(site('phone')) ?></a>
       </div>
     </aside>
+  </div>
+</section>
+
+<section class="section section-tight section-stone">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">How it works</p><h2 class="display-md">From site visit to handover, one team.</h2></div><a class="link-arrow" href="/pergola-installation-dubai">Installation in detail</a></div>
+    <ol class="process process-light">
+      <li><span>01</span><h3>Free site visit</h3><p>We measure, check fixing points and talk through how you will use the space.</p></li>
+      <li><span>02</span><h3>Drawings &amp; itemised quote</h3><p>Drawings you can also submit for community or building approval.</p></li>
+      <li><span>03</span><h3>Made in Al Quoz</h3><p>Cut, welded and powder coated in our own workshop, usually within a few weeks.</p></li>
+      <li><span>04</span><h3>Installed by our crew</h3><p>Fixed, sealed and tested on site, typically in one to three days.</p></li>
+    </ol>
+    <ul class="trust-strip">
+      <?php foreach (site('certifications') as $c): ?><li><strong><?= e($c['code']) ?></strong><span><?= e($c['name']) ?></span></li><?php endforeach ?>
+      <li><strong>Own workshop</strong><span><?= e(site('address')['street']) ?>, Dubai</span></li>
+      <li><strong>10+ years</strong><span>UAE construction experience</span></li>
+    </ul>
   </div>
 </section>
 

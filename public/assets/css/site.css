@@ -215,6 +215,17 @@ main { min-height: 50vh; }
 .process span { font-family: var(--serif); font-size: 54px; color: var(--gold); line-height: 1; }
 .process h3 { font-family: var(--serif); font-size: 28px; margin: 18px 0 10px; }
 .process p { color: rgba(255,255,255,.72); font-size: 15px; }
+.process-light { border-top-color: var(--line); }
+.process-light li { border-right-color: var(--line); }
+.process-light h3 { font-size: 22px; }
+.process-light p { color: var(--muted); }
+.trust-strip { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.trust-strip li { flex: 1 1 180px; display: flex; flex-direction: column; padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.trust-strip strong { color: var(--ink); font-size: 15px; }
+.side-sub { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 14px 0 4px; }
+.crosses { list-style: none; padding: 0; margin: 0 0 24px; }
+.crosses li { position: relative; padding: 9px 0 9px 28px; font-size: 15px; border-bottom: 1px solid var(--line); }
+.crosses li::before { content: "\00d7"; position: absolute; left: 2px; top: 7px; color: var(--muted); font-size: 18px; }
 
 /* ---------- Why ---------- */
 .why { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
@@ -277,6 +288,7 @@ main { min-height: 50vh; }
 .area-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .area-list a { display: inline-block; padding: 12px 22px; border: 1px solid var(--ink); border-radius: 100px; text-decoration: none; font-weight: 600; }
 .area-list a:hover { background: var(--ink); color: #fff; }
+.area-sub { font-family: var(--serif); font-size: 24px; font-weight: 400; margin: 36px 0 16px; }
 .feature-guide { display: flex; flex-direction: column; gap: 10px; padding: clamp(28px, 4vw, 48px); background: var(--ink); color: #fff; text-decoration: none; margin-bottom: 32px; border-radius: var(--radius); }
 .feature-guide .eyebrow { color: var(--sand); margin: 0; }
 .feature-guide .link-arrow { color: #fff; }

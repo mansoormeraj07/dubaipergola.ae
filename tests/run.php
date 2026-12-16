@@ -117,6 +117,17 @@ check(http("$base/blog/pergola-approval-dubai")[0] === 301, '/blog/* redirects t
 check(http("$base/glass-rooms-dubai")[0] === 404, 'draft service is not public');
 check(http("$base/locations/pergola-ajman")[0] === 404, 'draft location is not public');
 check(!str_contains($xml, 'glass-rooms-dubai') && !str_contains($xml, 'pergola-ajman'), 'drafts are not in sitemap');
+// Competitor-gap additions (Dec 2026): Dubai community pages, deeper service pages.
+[$c, , $hills] = http("$base/locations/pergola-dubai-hills-estate");
+check($c === 200 && str_contains($hills, '"FAQPage"') && str_contains($hills, '/projects/jaydeep-villa-dubai-hills'), 'community page has FAQ schema and its real project');
+check(str_contains($xml, '/locations/pergola-palm-jumeirah'), 'community pages are in the sitemap');
+[, , $alu] = http("$base/pergolas/aluminium-pergola-dubai");
+check(str_contains($alu, 'Is it right for you?') && str_contains($alu, 'Aluminium compared with timber and steel') && str_contains($alu, 'ISO 45001:2018'), 'service page shows fit box, extra sections and trust strip');
+[, , $villa] = http("$base/pergolas/villa-garden-pergola-dubai");
+$rel = explode('</section>', explode('You may also consider', $villa, 2)[1] ?? '')[0];
+check($rel !== '' && !str_contains($rel, 'href="/pergolas/villa-garden-pergola-dubai"'), 'service page does not list itself as related');
+[, , $homeHtml] = http("$base/");
+check(str_contains($homeHtml, '/locations/pergola-arabian-ranches'), 'home links to Dubai community pages');
 [$c, , $robots] = http("$base/robots.txt");
 check($c === 200 && str_contains($robots, "Sitemap: $base/sitemap.xml") && str_contains($robots, 'Disallow: /admin/'), 'robots.txt is correct');
 check(str_contains($robots, 'User-agent: OAI-SearchBot') && str_contains($robots, 'User-agent: GPTBot') && str_contains($robots, 'User-agent: ClaudeBot') && str_contains($robots, 'User-agent: Google-Extended'), 'robots.txt welcomes AI crawlers');

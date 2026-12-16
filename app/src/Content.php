@@ -13,9 +13,16 @@ final class Content
     {
         static $all;
         if ($all === null) {
-            $all = array_map(function ($s) {
+            $extras = require APP_DIR . '/content/service-extras.php';
+            $all = array_map(function ($s) use ($extras) {
                 $s['path'] ??= '/pergolas/' . $s['slug'];
                 $s['draft'] = !empty($s['draft']);
+                $x = $extras[$s['slug']] ?? [];
+                $s['sections'] = array_merge($s['sections'] ?? [], $x['sections'] ?? []);
+                $s['faqs'] = array_merge($s['faqs'] ?? [], $x['faqs'] ?? []);
+                $s['best_for'] = $x['best_for'] ?? [];
+                $s['not_for'] = $x['not_for'] ?? [];
+                $s['related'] = array_values(array_filter($s['related'] ?? [], fn($r) => $r !== $s['slug']));
                 return $s;
             }, require APP_DIR . '/content/services.php');
         }
@@ -63,15 +70,19 @@ final class Content
             $all = array_map(function ($l) {
                 $l['path'] = '/locations/' . $l['slug'];
                 $l['draft'] = !empty($l['draft']);
+                $l['kind'] ??= 'emirate';
+                $l['faqs'] ??= [];
+                $l['projects'] ??= [];
                 return $l;
             }, require APP_DIR . '/content/locations.php');
         }
         return $all;
     }
 
-    public static function locations(): array
+    /** Published location pages; $kind is 'emirate' or 'community' (Dubai communities), null for all. */
+    public static function locations(?string $kind = null): array
     {
-        return array_values(array_filter(self::allLocations(), fn($l) => !$l['draft']));
+        return array_values(array_filter(self::allLocations(), fn($l) => !$l['draft'] && (!$kind || $l['kind'] === $kind)));
     }
 
     public static function locationByPath(string $path): ?array
