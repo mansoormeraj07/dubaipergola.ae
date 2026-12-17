@@ -97,6 +97,17 @@ $projects = Content::projectsBySlugs($svc['projects'] ?? []);
 </section>
 <?php endif ?>
 
+<?php $guides = Content::postsLinkingTo($svc['path']); ?>
+<?php if ($guides): ?>
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">Knowledge Centre</p><h2 class="display-md">Guides for this project</h2></div>
+      <a class="link-arrow" href="/knowledge-centre">All guides</a></div>
+    <div class="grid grid-3"><?php foreach ($guides as $p): ?><?= view('partials/post-card', ['p' => $p]) ?><?php endforeach ?></div>
+  </div>
+</section>
+<?php endif ?>
+
 <?php if ($related): ?>
 <section class="section section-tight">
   <div class="wrap">

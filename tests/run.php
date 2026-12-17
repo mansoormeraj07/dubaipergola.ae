@@ -191,6 +191,8 @@ check(http("$base/projects/test-pergola-project")[0] === 200, 'new project page 
 
 // ---- Article seeding: posts added to content/posts.php after launch reach the database; admin deletions stick ----
 echo "Article seeding\n";
+[, , $html] = http("$base/pergolas/bioclimatic-pergola-dubai");
+check(str_contains($html, 'href="/knowledge-centre/louvered-vs-fixed-pergola-dubai"'), 'service page links back to guides that link to it');
 foreach (require "$root/app/content/posts.php" as $p) {
     check(http("$base/knowledge-centre/{$p['slug']}")[0] === 200, "seeded article live: {$p['slug']}");
 }
