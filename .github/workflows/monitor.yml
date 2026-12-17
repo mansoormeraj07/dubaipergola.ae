@@ -18,18 +18,41 @@ jobs:
     steps:
       - name: Check /health
         id: health
+        # Retry up to 3 times before calling the site down: shared hosting sometimes
+        # drops a single connection, which used to raise a false alarm.
         run: |
-          code=$(curl -s -o body.json -w '%{http_code}' --max-time 20 "${{ vars.SITE_URL }}/health" || echo 000)
+          code=000
+          for attempt in 1 2 3; do
+            code=$(curl -s -o body.json -w '%{http_code}' --connect-timeout 15 --max-time 30 "${{ vars.SITE_URL }}/health") || true
+            echo "Attempt $attempt: HTTP $code"
+            [ "$code" = "200" ] && break
+            [ "$attempt" -lt 3 ] && sleep 30
+          done
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          cat body.json || true
+          cat body.json 2>/dev/null || true
           [ "$code" = "200" ]
-      - name: Open issue on failure
+      - name: Open or update issue on failure
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh api repos/${{ github.repository }}/issues -f title="Website health check failed ($(date -u +%F' '%H:%M) UTC)" \
-            -f body="${{ vars.SITE_URL }}/health returned HTTP ${{ steps.health.outputs.code }}. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" -f "labels[]=monitoring"
+          msg="${{ vars.SITE_URL }}/health returned HTTP ${{ steps.health.outputs.code || '000' }} after 3 attempts ($(date -u +%F' '%H:%M) UTC). Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          open=$(gh api "repos/${{ github.repository }}/issues?labels=monitoring&state=open&per_page=1" --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh api "repos/${{ github.repository }}/issues/$open/comments" -f body="Still failing: $msg" > /dev/null
+          else
+            gh api "repos/${{ github.repository }}/issues" -f title="Website health check failed ($(date -u +%F' '%H:%M) UTC)" \
+              -f body="$msg" -f "labels[]=monitoring" > /dev/null
+          fi
+      - name: Close monitoring issues once healthy
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for n in $(gh api "repos/${{ github.repository }}/issues?labels=monitoring&state=open&per_page=100" --jq '.[].number'); do
+            gh api "repos/${{ github.repository }}/issues/$n/comments" -f body="Health check is passing again: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null
+            gh api -X PATCH "repos/${{ github.repository }}/issues/$n" -f state=closed -f state_reason=completed > /dev/null
+          done
 
   audit:
     if: vars.SITE_URL != '' && (github.event.schedule == '30 3 * * 1' || github.event_name == 'workflow_dispatch')
