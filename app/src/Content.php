@@ -146,6 +146,21 @@ final class Content
         return DB::all('SELECT * FROM posts WHERE published = 1 AND published_at <= ? ORDER BY published_at DESC, id DESC LIMIT ' . (int) $limit, [date('Y-m-d H:i:s')]);
     }
 
+    /** Published articles whose body links to $path, newest first: used to link guides back from service pages. */
+    public static function postsLinkingTo(string $path, int $limit = 3): array
+    {
+        $out = [];
+        foreach (self::posts() as $p) {
+            if (str_contains((string) $p['body'], '](' . $path . ')')) {
+                $out[] = $p;
+                if (count($out) >= $limit) {
+                    break;
+                }
+            }
+        }
+        return $out;
+    }
+
     public static function post(string $slug): ?array
     {
         return DB::one('SELECT * FROM posts WHERE slug = ? AND published = 1', [$slug]);
