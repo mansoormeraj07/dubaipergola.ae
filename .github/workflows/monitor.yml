@@ -12,40 +12,32 @@ permissions:
   issues: write
 
 jobs:
+  # First probe. Never fails the run by itself: GitHub runners sometimes can't reach the
+  # shared host at all (a blocked or flaky runner IP), so a failure is re-checked below
+  # from a different runner a few minutes later before anyone is alerted.
   health:
     if: vars.SITE_URL != ''
     runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.probe.outputs.ok }}
     steps:
       - name: Check /health
-        id: health
-        # Retry up to 3 times before calling the site down: shared hosting sometimes
-        # drops a single connection, which used to raise a false alarm.
+        id: probe
         run: |
-          code=000
+          ok=false; code=000; err=""
           for attempt in 1 2 3; do
-            code=$(curl -s -o body.json -w '%{http_code}' --connect-timeout 15 --max-time 30 "${{ vars.SITE_URL }}/health") || true
-            echo "Attempt $attempt: HTTP $code"
-            [ "$code" = "200" ] && break
+            code=$(curl -sS -o body.json -w '%{http_code}' --connect-timeout 15 --max-time 30 "${{ vars.SITE_URL }}/health" 2>curl.err) || true
+            err=$(tr -d '\n' < curl.err)
+            echo "Attempt $attempt: HTTP $code $err"
+            if [ "$code" = "200" ]; then ok=true; break; fi
             [ "$attempt" -lt 3 ] && sleep 30
           done
-          echo "code=$code" >> "$GITHUB_OUTPUT"
           cat body.json 2>/dev/null || true
-          [ "$code" = "200" ]
-      - name: Open or update issue on failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          msg="${{ vars.SITE_URL }}/health returned HTTP ${{ steps.health.outputs.code || '000' }} after 3 attempts ($(date -u +%F' '%H:%M) UTC). Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          open=$(gh api "repos/${{ github.repository }}/issues?labels=monitoring&state=open&per_page=1" --jq '.[0].number // empty')
-          if [ -n "$open" ]; then
-            gh api "repos/${{ github.repository }}/issues/$open/comments" -f body="Still failing: $msg" > /dev/null
-          else
-            gh api "repos/${{ github.repository }}/issues" -f title="Website health check failed ($(date -u +%F' '%H:%M) UTC)" \
-              -f body="$msg" -f "labels[]=monitoring" > /dev/null
-          fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "err=$err" >> "$GITHUB_OUTPUT"
       - name: Close monitoring issues once healthy
-        if: success()
+        if: steps.probe.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -53,6 +45,46 @@ jobs:
             gh api "repos/${{ github.repository }}/issues/$n/comments" -f body="Health check is passing again: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null
             gh api -X PATCH "repos/${{ github.repository }}/issues/$n" -f state=closed -f state_reason=completed > /dev/null
           done
+
+  # Runs only when the first probe failed: waits 3 minutes, then checks again from a fresh
+  # runner. Only this job fails the run and opens/updates the alert issue.
+  confirm-down:
+    needs: health
+    if: needs.health.outputs.ok != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 180
+      - name: Re-check /health
+        id: probe
+        run: |
+          ok=false; code=000; err=""
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o body.json -w '%{http_code}' --connect-timeout 15 --max-time 30 "${{ vars.SITE_URL }}/health" 2>curl.err) || true
+            err=$(tr -d '\n' < curl.err)
+            echo "Attempt $attempt: HTTP $code $err"
+            if [ "$code" = "200" ]; then ok=true; break; fi
+            [ "$attempt" -lt 3 ] && sleep 30
+          done
+          cat body.json 2>/dev/null || true
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "err=$err" >> "$GITHUB_OUTPUT"
+          [ "$ok" = "true" ]
+      - name: Open or update issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CODE: ${{ steps.probe.outputs.code || '000' }}
+          ERR: ${{ steps.probe.outputs.err }}
+        run: |
+          msg="${{ vars.SITE_URL }}/health still failing after 6 attempts from 2 runners over about 5 minutes (last: HTTP $CODE $ERR) at $(date -u +%F' '%H:%M) UTC. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          open=$(gh api "repos/${{ github.repository }}/issues?labels=monitoring&state=open&per_page=1" --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh api "repos/${{ github.repository }}/issues/$open/comments" -f body="Still failing: $msg" > /dev/null
+          else
+            gh api "repos/${{ github.repository }}/issues" -f title="Website health check failed ($(date -u +%F' '%H:%M) UTC)" \
+              -f body="$msg" -f "labels[]=monitoring" > /dev/null
+          fi
 
   audit:
     if: vars.SITE_URL != '' && (github.event.schedule == '30 3 * * 1' || github.event_name == 'workflow_dispatch')
