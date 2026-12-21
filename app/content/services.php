@@ -199,7 +199,7 @@ return [
  'h1' => 'Rooftop and terrace pergolas, anchored to the structure',
  'kicker' => 'Pergolas for terraces',
  'title' => 'Rooftop & Terrace Pergola Dubai | Dubai Pergola',
- 'description' => 'Rooftop, terrace and balcony pergolas in Dubai. Slab and fixing checks, wind-rated aluminium frames and louvered or fixed roofs for penthouses and apartments.',
+ 'description' => 'Rooftop, terrace and balcony pergolas in Dubai: slab and waterproofing checks, frames sized for wind at height, building approval drawings and louvered or fixed roofs.',
  'keyword' => 'terrace pergola dubai',
  'image' => 'pergola-louvered-led-terrace',
  'intro' => 'Rooftops and terraces get the strongest sun and the most wind. A pergola makes them usable, but it has to be fixed properly. We check the slab and fixing points before designing anything.',
@@ -209,7 +209,7 @@ return [
    ['Roof choices at height', 'Motorised louvres with wind and rain sensors are a strong choice on exposed roofs, because the roof can respond to weather when you are not there.'],
  ],
  'features' => ['Slab and fixing-point survey', 'Wind exposure considered in the design', 'Motorised louvres with sensors', 'Integrated drainage', 'LED lighting'],
- 'specs' => [],
+ 'specs' => ['Frame' => 'Extruded aluminium, powder coated in any RAL colour', 'Fixing' => 'Anchored to slab, beams or plinths after a survey', 'Roof options' => 'Louvered, fixed solid, slatted or laminated glass', 'Drainage' => 'Gutters through the posts to the roof drains', 'Wind' => 'Frame sized for the exposure; wind sensor on motorised louvres', 'Approvals' => 'Drawings and method statement prepared for building management'],
  'faqs' => [
    ['Can you install a pergola on an apartment balcony?', 'Often yes, after we check the slab and fixing points and the building management approves.'],
  ],
