@@ -147,7 +147,7 @@ return [
  'h1' => 'Aluminium car parking pergolas and canopies',
  'kicker' => 'Pergola systems',
  'title' => 'Car Parking Pergola Dubai | Carports | Dubai Pergola',
- 'description' => 'Aluminium car parking pergolas and entrance canopies in Dubai. Solid roofs that shade vehicles from summer sun, designed to match your villa or building.',
+ 'description' => 'Aluminium car parking pergolas and carports in Dubai: four-post, wall-attached or cantilevered, solid roofs, hidden drainage and lighting, matched to your villa.',
  'keyword' => 'car parking pergola dubai',
  'image' => 'pergola-car-parking',
  'intro' => 'A car parking pergola protects vehicles from the summer sun and keeps the driveway looking architectural rather than temporary. Unlike fabric car shades, an aluminium roof is designed to match the house.',
@@ -156,7 +156,7 @@ return [
    ['Designed with the facade', 'We match the profile style and colour to your windows, gates or cladding, so the car pergola reads as part of the villa. The same approach works for building entrances and drop-off canopies.'],
  ],
  'features' => ['Solid aluminium roof', 'Freestanding or wall-attached', 'Concealed drainage', 'Optional lighting', 'Colour matched to the facade'],
- 'specs' => ['Roof' => 'Solid aluminium', 'Structure' => 'Sized for span and wind exposure', 'Finish' => 'Powder coated, any RAL colour'],
+ 'specs' => ['Roof' => 'Solid aluminium; polycarbonate or louvres on request', 'Layouts' => 'Four-post, wall-attached or cantilevered', 'Structure' => 'Sized for span and wind exposure', 'Drainage' => 'Concealed gutters, downpipes in the posts', 'Lighting' => 'Optional LED downlights', 'Finish' => 'Powder coated, any RAL colour'],
  'faqs' => [
    ['How many cars can a parking pergola cover?', 'It is made to measure for the driveway. Wider spans need larger posts and beams, which we size on the drawings.'],
  ],
