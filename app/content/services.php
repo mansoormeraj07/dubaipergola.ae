@@ -81,7 +81,7 @@ return [
    ['Service and upgrades', 'We service motors, seals, gutters and lighting, including on pergolas installed by other companies, and can motorise some existing louvered systems after an inspection.'],
  ],
  'features' => ['Remote-controlled louvres', 'Rain and wind sensor options', 'Concealed motor and wiring', 'Integrated LED lighting option', 'Side screens option', 'Service and repair for existing systems'],
- 'specs' => ['Drive' => 'Electric motor concealed in the frame', 'Control' => 'Handheld remote', 'Automation' => 'Rain and wind sensors (optional)', 'Power' => 'Connection prepared with your electrician or ours on site', 'Finish' => 'Powder coated, any RAL colour'],
+ 'specs' => ['Drive' => 'Electric motor concealed in the frame', 'Control' => 'Handheld remote; wall switch or smart-home link where the system supports it', 'Automation' => 'Rain and wind sensors (optional)', 'Power' => 'Mains point near a post, cable run inside the frame', 'Roof' => 'Rotating aluminium louvres with integrated gutters', 'Extras' => 'LED lighting, side screens, glass sliding walls', 'Finish' => 'Powder coated, any RAL colour'],
  'faqs' => [
    ['Can the roof close automatically when it rains?', 'Yes, when a rain sensor is fitted the louvres close on their own.'],
    ['Do you repair motorised pergolas installed by others?', 'Yes. We repair motors, seals, gutters and lighting, and can recoat or replace parts after inspecting the system.'],
