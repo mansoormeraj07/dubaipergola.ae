@@ -81,10 +81,19 @@ return [
  'sections' => [
    ['Orientation matters more than anything', 'A glass roof is at its best where it gets morning sun or is shaded by the house in the afternoon. On a fully exposed west-facing patio it can trap heat in summer. During the site visit we check the orientation and tell you plainly if a louvered roof would serve you better.'],
    ['Keeping a glass roof clean', 'Dust shows on glass more than on aluminium. The roof is set to a slight fall so rain carries some dust away, and a periodic wash with plain water keeps it clear. We design access for cleaning into the layout.'],
+   ['Laminated, toughened and solar control glass', 'Toughened (tempered) glass is strong but breaks into small pieces, which is why it is not used alone overhead. Laminated glass bonds two or more panes to an interlayer, so a broken pane stays in the frame. On top of that, the glass can be specified with a solar control or low-emissivity coating, or a tint, which reduces the heat and glare coming through compared with clear glass. These options change the look and the light level, so we show samples and explain the trade-off before you choose.'],
+   ['Attached to the house or freestanding', 'Most glass pergolas fix to the villa wall on one side, extending a living room or kitchen and keeping the daylight in the room behind. The wall has to carry part of the roof load, so we check its construction first. A freestanding glass pergola sits on four or more posts on its own footings, which suits a garden seating area or pool deck away from the house.'],
+   ['Frame, fall and drainage', 'Glass is heavy, so the aluminium grid, beams and posts are sized for the weight of the glass and the span between supports, and the glass is set in gaskets that allow for heat expansion. The roof is laid to a gentle fall towards a gutter, so rain runs off rather than ponding, and the gutter drains through the posts.'],
+   ['Combining glass with shade', 'In a Dubai summer most glass roofs work best with a second layer of shade. Options include fabric blinds under the glass, a louvered section beside the glazed part, or fixed slats above it. Many owners use the glass roof fully open to the sky in the cooler months and draw the shading from late spring.'],
+   ['Approvals for a glass pergola', 'A glass pergola, especially one enclosed with glass walls, is likely to be treated as an external structure or extension by your community or building, so expect to submit drawings before work starts. We prepare them for you; see [pergola approval in Dubai communities](/knowledge-centre/pergola-approval-dubai).'],
  ],
  'faqs' => [
    ['Is the glass safe overhead?', 'Yes. We use laminated glass for roofs, which holds together if it breaks, rather than plain toughened glass.'],
    ['Can I add shading under a glass roof?', 'Yes. Internal blinds, external louvres or a slatted layer can be combined with a glass roof to control summer heat.'],
+   ['Glass or polycarbonate roof?', 'Both let light through. Glass stays clear, resists scratching and looks more architectural, but is heavier and costs more. Polycarbonate is lighter and cheaper but can scratch and lose clarity over time.'],
+   ['Should I choose tinted or solar control glass?', 'If the pergola gets direct afternoon sun, a solar control or tinted glass is usually worth it, because it reduces heat and glare. In a space already shaded by the house, clear laminated glass keeps the most daylight.'],
+   ['Can a glass pergola be ventilated when enclosed?', 'Yes. Sliding glass walls can be left partly open, and a louvered or opening section in the roof lets warm air escape. Plan ventilation from the start if you intend to enclose the space.'],
+   ['How does a glass roof cope with a sandstorm?', 'The frame is sized for wind exposure, and laminated glass in gaskets handles wind-blown dust and sand. Afterwards the roof simply needs a rinse with water to remove the dust.'],
  ],
 ],
 

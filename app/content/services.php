@@ -132,7 +132,7 @@ return [
    ['Enclosed pergolas with glass walls', 'Fit sliding glass panels between the posts and a glass pergola becomes an enclosed pergola you can close against wind and dust, then open again in good weather. For complete glass rooms and minimal sliding systems, our sister company [Eco Smart Line](https://www.ecosmartline.com/) specialises in glazing.'],
  ],
  'features' => ['Laminated safety glass', 'Solar control glass option', 'Aluminium grid frame in any RAL colour', 'Integrated drainage', 'Can be enclosed with sliding glass', 'Optional LED lighting'],
- 'specs' => ['Roof' => 'Laminated glass (solar glass option)', 'Frame' => 'Powder-coated aluminium grid', 'Rain' => 'Keeps rain and dust out', 'Enclosure' => 'Compatible with sliding glass side panels'],
+ 'specs' => ['Roof' => 'Laminated safety glass; solar control, tinted or low-e options', 'Frame' => 'Powder-coated aluminium grid, sized for glass weight and span', 'Fall' => 'Slight roof slope to gutters', 'Mounting' => 'Wall-attached or freestanding', 'Rain' => 'Keeps rain and dust out', 'Enclosure' => 'Compatible with sliding glass side panels', 'Shading' => 'Blinds or louvres can be added under or over the glass'],
  'faqs' => [
    ['Does a glass pergola get hot?', 'It can in summer. Solar control glass, good ventilation and placement in partial shade make a big difference; we assess orientation during the site visit.'],
    ['Can a glass pergola be enclosed?', 'Yes. Sliding glass systems on the sides turn it into a glass room.'],
